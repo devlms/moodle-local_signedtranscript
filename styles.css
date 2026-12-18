@@ -1,5 +1,5 @@
-/* Transcripts: the record reads as a document. Scoped to .local-transcript-sheet. */
-.local-transcript-sheet {
+/* Transcripts: the record reads as a document. Scoped to .local-signedtranscript-sheet. */
+.local-signedtranscript-sheet {
     max-width: 46rem;
     margin: 1.5rem 0 2rem;
     border: 1px solid #d5d9de;
@@ -8,7 +8,7 @@
     box-shadow: 0 1px 0 #e9ecef, 0 12px 28px -18px rgba(29, 33, 37, .35);
 }
 
-.local-transcript-verdict {
+.local-signedtranscript-verdict {
     display: flex;
     gap: .9rem;
     align-items: flex-start;
@@ -17,29 +17,29 @@
     border-left: 6px solid #6a737b;
 }
 
-.local-transcript-sheet.is-valid .local-transcript-verdict {
+.local-signedtranscript-sheet.is-valid .local-signedtranscript-verdict {
     border-left-color: #357a32;
     background: #f4faf3;
 }
 
-.local-transcript-sheet.is-revoked .local-transcript-verdict,
-.local-transcript-sheet.is-altered .local-transcript-verdict {
+.local-signedtranscript-sheet.is-revoked .local-signedtranscript-verdict,
+.local-signedtranscript-sheet.is-altered .local-signedtranscript-verdict {
     border-left-color: #ca3120;
     background: #fdf3f2;
 }
 
-.local-transcript-sheet.is-unknown .local-transcript-verdict {
+.local-signedtranscript-sheet.is-unknown .local-signedtranscript-verdict {
     border-left-color: #b26b00;
     background: #fdf8ef;
 }
 
-.local-transcript-sheet.is-revoked,
-.local-transcript-sheet.is-altered,
-.local-transcript-sheet.is-unknown {
+.local-signedtranscript-sheet.is-revoked,
+.local-signedtranscript-sheet.is-altered,
+.local-signedtranscript-sheet.is-unknown {
     max-width: 36rem;
 }
 
-.local-transcript-seal {
+.local-signedtranscript-seal {
     display: inline-flex;
     flex: 0 0 auto;
     align-items: center;
@@ -51,36 +51,36 @@
     color: #6a737b;
 }
 
-.local-transcript-sheet.is-valid .local-transcript-seal {
+.local-signedtranscript-sheet.is-valid .local-signedtranscript-seal {
     color: #357a32;
 }
 
-.local-transcript-sheet.is-revoked .local-transcript-seal,
-.local-transcript-sheet.is-altered .local-transcript-seal {
+.local-signedtranscript-sheet.is-revoked .local-signedtranscript-seal,
+.local-signedtranscript-sheet.is-altered .local-signedtranscript-seal {
     color: #ca3120;
 }
 
-.local-transcript-seal .icon {
+.local-signedtranscript-seal .icon {
     margin: 0;
 }
 
-.local-transcript-verdict-title {
+.local-signedtranscript-verdict-title {
     margin: 0;
     font-size: 1.25rem;
     font-weight: 700;
     line-height: 1.2;
 }
 
-.local-transcript-verdict-text {
+.local-signedtranscript-verdict-text {
     margin: .2rem 0 0;
     color: #343a40;
 }
 
-.local-transcript-sheet .local-transcript {
+.local-signedtranscript-sheet .local-signedtranscript {
     padding: 1.5rem 1.5rem 1.25rem;
 }
 
-.local-transcript-issuer {
+.local-signedtranscript-issuer {
     margin: 0 0 1rem;
     padding-bottom: .6rem;
     border-bottom: 2px solid #1d2125;
@@ -89,41 +89,41 @@
     letter-spacing: .02em;
 }
 
-.local-transcript-student {
+.local-signedtranscript-student {
     margin: 0 0 .75rem;
     font-size: 1.6rem;
     font-weight: 700;
 }
 
-.local-transcript-facts {
+.local-signedtranscript-facts {
     display: flex;
     flex-wrap: wrap;
     gap: .5rem 2.25rem;
     margin: 0 0 1.25rem;
 }
 
-.local-transcript-facts dt {
+.local-signedtranscript-facts dt {
     color: #5b6269;
     font-size: .8125rem;
     font-weight: 400;
 }
 
-.local-transcript-facts dd {
+.local-signedtranscript-facts dd {
     margin: 0;
     font-weight: 600;
 }
 
-.local-transcript-code {
+.local-signedtranscript-code {
     font-family: SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
     letter-spacing: .08em;
 }
 
-.local-transcript-courses {
+.local-signedtranscript-courses {
     width: 100%;
     border-collapse: collapse;
 }
 
-.local-transcript-courses th {
+.local-signedtranscript-courses th {
     padding: .4rem .5rem .4rem 0;
     border-bottom: 1px solid #1d2125;
     color: #5b6269;
@@ -132,19 +132,19 @@
     text-align: left;
 }
 
-.local-transcript-courses td {
+.local-signedtranscript-courses td {
     padding: .55rem .5rem .55rem 0;
     border-bottom: 1px solid #e9ecef;
     vertical-align: top;
 }
 
-.local-transcript-courses .is-num {
+.local-signedtranscript-courses .is-num {
     padding-right: 0;
     font-variant-numeric: tabular-nums;
     text-align: right;
 }
 
-.local-transcript-short {
+.local-signedtranscript-short {
     margin-right: .35rem;
     color: #5b6269;
     font-size: .875rem;
@@ -152,8 +152,8 @@
 }
 
 @media (max-width: 575px) {
-    .local-transcript-sheet .local-transcript,
-    .local-transcript-verdict {
+    .local-signedtranscript-sheet .local-signedtranscript,
+    .local-signedtranscript-verdict {
         padding-right: 1rem;
         padding-left: 1rem;
     }

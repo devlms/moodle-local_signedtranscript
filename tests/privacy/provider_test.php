@@ -14,22 +14,22 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_transcript\privacy;
+namespace local_signedtranscript\privacy;
 
 use core_privacy\local\request\approved_contextlist;
 use core_privacy\local\request\approved_userlist;
 use core_privacy\local\request\userlist;
 use core_privacy\local\request\writer;
-use local_transcript\local\registry;
+use local_signedtranscript\local\registry;
 
-#[\PHPUnit\Framework\Attributes\CoversClass(\local_transcript\privacy\provider::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_signedtranscript\privacy\provider::class)]
 /**
  * Privacy provider tests.
  *
- * @package    local_transcript
+ * @package    local_signedtranscript
  * @copyright  2026 DevLMS <contact@devlms.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers     \local_transcript\privacy\provider
+ * @covers     \local_signedtranscript\privacy\provider
  */
 final class provider_test extends \core_privacy\tests\provider_testcase {
     /**
@@ -54,7 +54,7 @@ final class provider_test extends \core_privacy\tests\provider_testcase {
         $this->assertEquals([$ctx->id], provider::get_contexts_for_userid($student->id)->get_contextids());
         $this->assertEquals([$ctx->id], provider::get_contexts_for_userid($registrar->id)->get_contextids());
 
-        $list = new userlist($ctx, 'local_transcript');
+        $list = new userlist($ctx, 'local_signedtranscript');
         provider::get_users_in_context($list);
         $this->assertEqualsCanonicalizing([$student->id, $registrar->id], $list->get_userids());
     }
@@ -64,14 +64,14 @@ final class provider_test extends \core_privacy\tests\provider_testcase {
         [$student, $registrar, $t] = $this->setup_data();
         $ctx = \context_user::instance($student->id);
 
-        provider::export_user_data(new approved_contextlist($student, 'local_transcript', [$ctx->id]));
-        $data = writer::with_context($ctx)->get_data([get_string('pluginname', 'local_transcript'), $t->code]);
+        provider::export_user_data(new approved_contextlist($student, 'local_signedtranscript', [$ctx->id]));
+        $data = writer::with_context($ctx)->get_data([get_string('pluginname', 'local_signedtranscript'), $t->code]);
         $this->assertSame($t->code, $data->code);
         $this->assertSame('Wrong programme', $data->revokedreason);
 
         writer::reset();
-        provider::export_user_data(new approved_contextlist($registrar, 'local_transcript', [$ctx->id]));
-        $data = writer::with_context($ctx)->get_data([get_string('pluginname', 'local_transcript'), $t->code]);
+        provider::export_user_data(new approved_contextlist($registrar, 'local_signedtranscript', [$ctx->id]));
+        $data = writer::with_context($ctx)->get_data([get_string('pluginname', 'local_signedtranscript'), $t->code]);
         $this->assertSame($t->code, $data->code);
         $this->assertObjectNotHasProperty('courses', $data);
     }
@@ -82,14 +82,14 @@ final class provider_test extends \core_privacy\tests\provider_testcase {
         [$student, $registrar, $t] = $this->setup_data();
         $ctx = \context_user::instance($student->id);
 
-        provider::delete_data_for_user(new approved_contextlist($registrar, 'local_transcript', [$ctx->id]));
-        $row = $DB->get_record('local_transcript', ['id' => $t->id]);
+        provider::delete_data_for_user(new approved_contextlist($registrar, 'local_signedtranscript', [$ctx->id]));
+        $row = $DB->get_record('local_signedtranscript', ['id' => $t->id]);
         $this->assertEquals(0, $row->issuedby);
         $this->assertEquals(0, $row->revokedby);
         $this->assertSame(registry::REVOKED, registry::verify($t->code)->status, 'still verifies after staff removal');
 
-        provider::delete_data_for_users(new approved_userlist($ctx, 'local_transcript', [$student->id]));
-        $this->assertFalse($DB->record_exists('local_transcript', ['userid' => $student->id]));
+        provider::delete_data_for_users(new approved_userlist($ctx, 'local_signedtranscript', [$student->id]));
+        $this->assertFalse($DB->record_exists('local_signedtranscript', ['userid' => $student->id]));
     }
 
     public function test_delete_all_in_context(): void {
@@ -97,6 +97,6 @@ final class provider_test extends \core_privacy\tests\provider_testcase {
         $this->resetAfterTest();
         [$student] = $this->setup_data();
         provider::delete_data_for_all_users_in_context(\context_user::instance($student->id));
-        $this->assertFalse($DB->record_exists('local_transcript', ['userid' => $student->id]));
+        $this->assertFalse($DB->record_exists('local_signedtranscript', ['userid' => $student->id]));
     }
 }

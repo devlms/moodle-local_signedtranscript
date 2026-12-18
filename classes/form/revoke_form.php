@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_transcript\form;
+namespace local_signedtranscript\form;
 
 defined('MOODLE_INTERNAL') || die();
 
@@ -23,7 +23,7 @@ require_once($CFG->libdir . '/formslib.php');
 /**
  * Reason for revoking a transcript.
  *
- * @package    local_transcript
+ * @package    local_signedtranscript
  * @copyright  2026 DevLMS <contact@devlms.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -35,10 +35,11 @@ class revoke_form extends \moodleform {
         $f = $this->_form;
         $f->addElement('hidden', 'id', $this->_customdata['id']);
         $f->setType('id', PARAM_INT);
-        $f->addElement('static', 'confirm', '', get_string('revokeconfirm', 'local_transcript', s($this->_customdata['code'])));
-        $f->addElement('textarea', 'reason', get_string('revokereason', 'local_transcript'), ['rows' => 3, 'cols' => 50]);
+        $confirm = get_string('revokeconfirm', 'local_signedtranscript', s($this->_customdata['code']));
+        $f->addElement('static', 'confirm', '', $confirm);
+        $f->addElement('textarea', 'reason', get_string('revokereason', 'local_signedtranscript'), ['rows' => 3, 'cols' => 50]);
         $f->setType('reason', PARAM_TEXT);
         $f->addRule('reason', null, 'required', null, 'client');
-        $this->add_action_buttons(true, get_string('revoke', 'local_transcript'));
+        $this->add_action_buttons(true, get_string('revoke', 'local_signedtranscript'));
     }
 }

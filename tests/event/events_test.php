@@ -14,28 +14,28 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_transcript\event;
+namespace local_signedtranscript\event;
 
-use local_transcript\local\registry;
+use local_signedtranscript\local\registry;
 
 defined('MOODLE_INTERNAL') || die();
 
 global $CFG;
 // Coverage resolves CoversFunction before any test runs, so the functions must be loaded here.
-require_once($CFG->dirroot . '/local/transcript/lib.php');
+require_once($CFG->dirroot . '/local/signedtranscript/lib.php');
 
-#[\PHPUnit\Framework\Attributes\CoversClass(\local_transcript\event\transcript_issued::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\local_transcript\event\transcript_revoked::class)]
-#[\PHPUnit\Framework\Attributes\CoversFunction('local_transcript_myprofile_navigation')]
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_signedtranscript\event\transcript_issued::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_signedtranscript\event\transcript_revoked::class)]
+#[\PHPUnit\Framework\Attributes\CoversFunction('local_signedtranscript_myprofile_navigation')]
 /**
  * Tests for the issue and revoke events, and the profile link.
  *
- * @package    local_transcript
+ * @package    local_signedtranscript
  * @copyright  2026 DevLMS <contact@devlms.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers     \local_transcript\event\transcript_issued
- * @covers     \local_transcript\event\transcript_revoked
- * @covers     ::local_transcript_myprofile_navigation
+ * @covers     \local_signedtranscript\event\transcript_issued
+ * @covers     \local_signedtranscript\event\transcript_revoked
+ * @covers     ::local_signedtranscript_myprofile_navigation
  */
 final class events_test extends \advanced_testcase {
     public function test_events_describe_who_did_what(): void {
@@ -56,10 +56,10 @@ final class events_test extends \advanced_testcase {
         $this->assertStringContainsString("transcript '{$t->id}'", $issued->get_description());
         $this->assertStringContainsString('revoked', $revoked->get_description());
         $this->assertSame('Typo in the name', $revoked->other['reason']);
-        $this->assertSame(get_string('event_issued', 'local_transcript'), transcript_issued::get_name());
-        $this->assertSame(get_string('event_revoked', 'local_transcript'), transcript_revoked::get_name());
-        $this->assertEquals(new \moodle_url('/local/transcript/index.php', ['userid' => $student->id]), $issued->get_url());
-        $this->assertSame('local_transcript', transcript_issued::get_objectid_mapping()['db']);
+        $this->assertSame(get_string('event_issued', 'local_signedtranscript'), transcript_issued::get_name());
+        $this->assertSame(get_string('event_revoked', 'local_signedtranscript'), transcript_revoked::get_name());
+        $this->assertEquals(new \moodle_url('/local/signedtranscript/index.php', ['userid' => $student->id]), $issued->get_url());
+        $this->assertSame('local_signedtranscript', transcript_issued::get_objectid_mapping()['db']);
     }
 
     /**
@@ -67,17 +67,19 @@ final class events_test extends \advanced_testcase {
      */
     public function test_profile_link_for_the_student_and_for_managers_only(): void {
         global $CFG;
-        require_once($CFG->dirroot . '/local/transcript/lib.php');
+        require_once($CFG->dirroot . '/local/signedtranscript/lib.php');
         $this->resetAfterTest();
         $student = $this->getDataGenerator()->create_user();
         $other = $this->getDataGenerator()->create_user();
 
         $this->setUser($student);
         $tree = new \core_user\output\myprofile\tree();
-        $this->assertTrue(local_transcript_myprofile_navigation($tree, $student, true, null));
-        $this->assertFalse(local_transcript_myprofile_navigation(new \core_user\output\myprofile\tree(), $other, false, null));
+        $this->assertTrue(local_signedtranscript_myprofile_navigation($tree, $student, true, null));
+        $tree = new \core_user\output\myprofile\tree();
+        $this->assertFalse(local_signedtranscript_myprofile_navigation($tree, $other, false, null));
 
         $this->setAdminUser();
-        $this->assertTrue(local_transcript_myprofile_navigation(new \core_user\output\myprofile\tree(), $student, false, null));
+        $tree = new \core_user\output\myprofile\tree();
+        $this->assertTrue(local_signedtranscript_myprofile_navigation($tree, $student, false, null));
     }
 }

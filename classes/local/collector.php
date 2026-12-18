@@ -14,12 +14,12 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_transcript\local;
+namespace local_signedtranscript\local;
 
 /**
  * Collects what goes on a student's transcript: completed (or graded) visible courses with grade and date.
  *
- * @package    local_transcript
+ * @package    local_signedtranscript
  * @copyright  2026 DevLMS <contact@devlms.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -36,8 +36,8 @@ class collector {
         require_once($CFG->libdir . '/enrollib.php');
 
         $user = \core_user::get_user($userid, '*', MUST_EXIST);
-        $include = get_config('local_transcript', 'include') ?: 'completed';
-        $showgrades = get_config('local_transcript', 'showgrades');
+        $include = get_config('local_signedtranscript', 'include') ?: 'completed';
+        $showgrades = get_config('local_signedtranscript', 'showgrades');
         $showgrades = $showgrades === false || (bool) $showgrades;
         $done = $DB->get_records_menu('course_completions', ['userid' => $userid], '', 'course, timecompleted');
 
@@ -62,7 +62,7 @@ class collector {
         usort($courses, fn($a, $b) => [$a['completed'] ?? PHP_INT_MAX, $a['shortname']]
             <=> [$b['completed'] ?? PHP_INT_MAX, $b['shortname']]);
 
-        $institution = trim((string) get_config('local_transcript', 'institution'));
+        $institution = trim((string) get_config('local_signedtranscript', 'institution'));
         return [
             'institution' => $institution !== '' ? $institution : format_string(get_site()->fullname, true, ['escape' => false]),
             'student' => ['fullname' => fullname($user), 'idnumber' => (string) $user->idnumber],

@@ -15,9 +15,9 @@
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
 /**
- * English strings for local_transcript.
+ * English strings for local_signedtranscript.
  *
- * @package    local_transcript
+ * @package    local_signedtranscript
  * @copyright  2026 DevLMS <contact@devlms.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -32,7 +32,7 @@ $string['code_help'] = 'The 12 character code printed on the transcript, for exa
 $string['completed'] = 'Completed';
 $string['course'] = 'Course';
 $string['download'] = 'Download PDF';
-$string['error:nosecret'] = 'The signing secret is missing, but transcripts exist. Restore the secret (plugin setting or $CFG->local_transcript_secret) instead of creating a new one, or every transcript will show as altered.';
+$string['error:nosecret'] = 'The signing secret is missing, but transcripts exist. Restore the secret (plugin setting or $CFG->local_signedtranscript_secret) instead of creating a new one, or every transcript will show as altered.';
 $string['error:notvalid'] = 'This transcript is revoked or no longer matches its signature, so it cannot be downloaded.';
 $string['event_issued'] = 'Transcript issued';
 $string['event_revoked'] = 'Transcript revoked';

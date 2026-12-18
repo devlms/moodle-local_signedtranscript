@@ -15,9 +15,9 @@
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
 /**
- * Capabilities for local_transcript.
+ * Capabilities for local_signedtranscript.
  *
- * @package    local_transcript
+ * @package    local_signedtranscript
  * @copyright  2026 DevLMS <contact@devlms.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -26,13 +26,13 @@ defined('MOODLE_INTERNAL') || die();
 
 $capabilities = [
     // Issue and download your own transcript.
-    'local/transcript:issueown' => [
+    'local/signedtranscript:issueown' => [
         'captype' => 'write',
         'contextlevel' => CONTEXT_SYSTEM,
         'archetypes' => ['user' => CAP_ALLOW],
     ],
     // Issue transcripts for any student, see every issued transcript and revoke them.
-    'local/transcript:manage' => [
+    'local/signedtranscript:manage' => [
         'riskbitmask' => RISK_PERSONAL,
         'captype' => 'write',
         'contextlevel' => CONTEXT_SYSTEM,

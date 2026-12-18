@@ -1,4 +1,4 @@
-@local @local_transcript
+@local @local_signedtranscript
 Feature: Issue a transcript and let anyone verify it
   In order to prove what a student completed
   As a student and as an employer
@@ -15,8 +15,8 @@ Feature: Issue a transcript and let anyone verify it
       | user | course | role    |
       | ines | BIO1   | student |
     And the following config values are set as admin:
-      | institution | Northfield College | local_transcript |
-      | include     | graded             | local_transcript |
+      | institution | Northfield College | local_signedtranscript |
+      | include     | graded             | local_signedtranscript |
     And the following "grade items" exist:
       | itemname   | course | grademax |
       | Final exam | BIO1   | 100      |
@@ -27,7 +27,7 @@ Feature: Issue a transcript and let anyone verify it
   @javascript
   Scenario: A student issues a transcript and a visitor verifies it, then a manager revokes it
     Given I log in as "ines"
-    And I visit "/local/transcript/index.php"
+    And I visit "/local/signedtranscript/index.php"
     Then I should see "Biology 1"
     And I press "Issue a transcript"
     And I click on "Yes" "button" in the "Confirmation" "dialogue"
@@ -48,10 +48,10 @@ Feature: Issue a transcript and let anyone verify it
     And I should not see "Wrong programme"
     And I should not see "Biology 1"
     And I log out
-    And I visit "/local/transcript/manage.php"
+    And I visit "/local/signedtranscript/manage.php"
     Then I should see "Log in"
 
   Scenario: An unknown code is reported, without logging in
-    When I visit "/local/transcript/verify.php?code=AAAA-BBBB-CCCC"
+    When I visit "/local/signedtranscript/verify.php?code=AAAA-BBBB-CCCC"
     Then I should see "Not found"
     And I should see "No transcript has this code"

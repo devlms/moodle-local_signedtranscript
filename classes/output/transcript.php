@@ -17,17 +17,17 @@
 /**
  * Turns stored transcript data into template context.
  *
- * @package    local_transcript
+ * @package    local_signedtranscript
  * @copyright  2026 DevLMS <contact@devlms.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-namespace local_transcript\output;
+namespace local_signedtranscript\output;
 
 /**
- * Template context for local_transcript/transcript.
+ * Template context for local_signedtranscript/transcript.
  *
- * @package    local_transcript
+ * @package    local_signedtranscript
  * @copyright  2026 DevLMS <contact@devlms.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */

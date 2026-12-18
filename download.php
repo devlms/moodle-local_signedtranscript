@@ -17,25 +17,25 @@
 /**
  * Download an issued transcript as a PDF with its code and a QR code to the verify page.
  *
- * @package    local_transcript
+ * @package    local_signedtranscript
  * @copyright  2026 DevLMS <contact@devlms.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-use local_transcript\local\pdf;
-use local_transcript\local\registry;
+use local_signedtranscript\local\pdf;
+use local_signedtranscript\local\registry;
 
 require_once(__DIR__ . '/../../config.php');
 
 require_login(null, false);
 $id = required_param('id', PARAM_INT);
-$record = $DB->get_record('local_transcript', ['id' => $id], '*', MUST_EXIST);
+$record = $DB->get_record('local_signedtranscript', ['id' => $id], '*', MUST_EXIST);
 $sys = context_system::instance();
-require_capability($record->userid == $USER->id && !has_capability('local/transcript:manage', $sys)
-    ? 'local/transcript:issueown' : 'local/transcript:manage', $sys);
+require_capability($record->userid == $USER->id && !has_capability('local/signedtranscript:manage', $sys)
+    ? 'local/signedtranscript:issueown' : 'local/signedtranscript:manage', $sys);
 
 // A revoked or altered transcript is not handed out as a clean PDF.
 if (registry::verify($record->code)->status !== registry::VALID) {
-    throw new moodle_exception('error:notvalid', 'local_transcript');
+    throw new moodle_exception('error:notvalid', 'local_signedtranscript');
 }
 pdf::send($record);

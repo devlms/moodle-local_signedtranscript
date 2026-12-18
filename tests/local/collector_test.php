@@ -14,16 +14,16 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_transcript\local;
+namespace local_signedtranscript\local;
 
-#[\PHPUnit\Framework\Attributes\CoversClass(\local_transcript\local\collector::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_signedtranscript\local\collector::class)]
 /**
  * Tests for the transcript collector: which courses go on a transcript, with what grade and date.
  *
- * @package    local_transcript
+ * @package    local_signedtranscript
  * @copyright  2026 DevLMS <contact@devlms.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers     \local_transcript\local\collector
+ * @covers     \local_signedtranscript\local\collector
  */
 final class collector_test extends \advanced_testcase {
     /**
@@ -72,7 +72,7 @@ final class collector_test extends \advanced_testcase {
 
     public function test_graded_mode_also_lists_courses_with_a_grade_but_no_completion(): void {
         $this->resetAfterTest();
-        set_config('include', 'graded', 'local_transcript');
+        set_config('include', 'graded', 'local_signedtranscript');
         $u = $this->getDataGenerator()->create_user();
         $this->course_for($u, 'MATH1', 91, 1735689600);
         $this->course_for($u, 'MATH2', 64, null);
@@ -86,7 +86,7 @@ final class collector_test extends \advanced_testcase {
 
     public function test_grades_can_be_left_off(): void {
         $this->resetAfterTest();
-        set_config('showgrades', 0, 'local_transcript');
+        set_config('showgrades', 0, 'local_signedtranscript');
         $u = $this->getDataGenerator()->create_user();
         $this->course_for($u, 'ART1', 77, 1735689600);
 
@@ -111,13 +111,13 @@ final class collector_test extends \advanced_testcase {
         $u = $this->getDataGenerator()->create_user();
         $site = format_string(get_site()->fullname, true, ['escape' => false]);
         $this->assertSame($site, collector::collect($u->id)['institution']);
-        set_config('institution', 'Northfield College', 'local_transcript');
+        set_config('institution', 'Northfield College', 'local_signedtranscript');
         $this->assertSame('Northfield College', collector::collect($u->id)['institution']);
     }
 
     public function test_names_are_stored_as_plain_text_not_html(): void {
         $this->resetAfterTest();
-        set_config('institution', 'Arts & Sciences College', 'local_transcript');
+        set_config('institution', 'Arts & Sciences College', 'local_signedtranscript');
         $u = $this->getDataGenerator()->create_user(['firstname' => "D'Arcy", 'lastname' => 'Neil']);
         $this->course_for($u, 'A&S1', 70, 1735689600);
 

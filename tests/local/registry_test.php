@@ -14,16 +14,16 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_transcript\local;
+namespace local_signedtranscript\local;
 
-#[\PHPUnit\Framework\Attributes\CoversClass(\local_transcript\local\registry::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_signedtranscript\local\registry::class)]
 /**
  * Tests for issuing, verifying and revoking transcripts.
  *
- * @package    local_transcript
+ * @package    local_signedtranscript
  * @copyright  2026 DevLMS <contact@devlms.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers     \local_transcript\local\registry
+ * @covers     \local_signedtranscript\local\registry
  */
 final class registry_test extends \advanced_testcase {
     /**
@@ -55,7 +55,7 @@ final class registry_test extends \advanced_testcase {
         $this->assertEquals($u->id, $t->userid);
         $this->assertEquals($u->id, $t->issuedby);
         $this->assertSame('CHEM1', json_decode($t->payload, true)['courses'][0]['shortname']);
-        $events = array_filter($sink->get_events(), fn($e) => $e instanceof \local_transcript\event\transcript_issued);
+        $events = array_filter($sink->get_events(), fn($e) => $e instanceof \local_signedtranscript\event\transcript_issued);
         $this->assertCount(1, $events);
     }
 
@@ -78,7 +78,7 @@ final class registry_test extends \advanced_testcase {
         $this->resetAfterTest();
         $u = $this->student();
         $t = registry::issue($u->id);
-        $DB->set_field('local_transcript', 'payload', str_replace('81.00', '99.00', $t->payload), ['id' => $t->id]);
+        $DB->set_field('local_signedtranscript', 'payload', str_replace('81.00', '99.00', $t->payload), ['id' => $t->id]);
 
         $this->assertSame(registry::ALTERED, registry::verify($t->code)->status);
     }
@@ -95,7 +95,7 @@ final class registry_test extends \advanced_testcase {
         $v = registry::verify($t->code);
         $this->assertSame(registry::REVOKED, $v->status);
         $this->assertSame('Issued with the wrong name', $v->record->revokedreason);
-        $revoked = fn($e) => $e instanceof \local_transcript\event\transcript_revoked;
+        $revoked = fn($e) => $e instanceof \local_signedtranscript\event\transcript_revoked;
         $this->assertCount(1, array_filter($sink->get_events(), $revoked));
         $this->assertSame(registry::UNKNOWN, registry::verify('AAAA-BBBB-CCCC')->status);
         $this->assertSame(registry::UNKNOWN, registry::verify('')->status);
@@ -105,7 +105,7 @@ final class registry_test extends \advanced_testcase {
         $this->resetAfterTest();
         $u = $this->student();
         $t = registry::issue($u->id);
-        set_config('secret', str_repeat('x', 64), 'local_transcript');
+        set_config('secret', str_repeat('x', 64), 'local_signedtranscript');
 
         $this->assertSame(registry::ALTERED, registry::verify($t->code)->status);
     }
@@ -125,7 +125,7 @@ final class registry_test extends \advanced_testcase {
         $this->resetAfterTest();
         $u = $this->student();
         $t = registry::issue($u->id);
-        unset_config('secret', 'local_transcript');
+        unset_config('secret', 'local_signedtranscript');
         $this->expectException(\moodle_exception::class);
         registry::verify($t->code);
     }
@@ -133,14 +133,14 @@ final class registry_test extends \advanced_testcase {
     public function test_the_secret_in_config_php_wins(): void {
         global $CFG;
         $this->resetAfterTest();
-        $CFG->local_transcript_secret = str_repeat('k', 40);
+        $CFG->local_signedtranscript_secret = str_repeat('k', 40);
         $u = $this->student();
         $t = registry::issue($u->id);
         $this->assertSame(registry::VALID, registry::verify($t->code)->status);
         // The database copy does not matter while config.php has one.
-        set_config('secret', str_repeat('x', 64), 'local_transcript');
+        set_config('secret', str_repeat('x', 64), 'local_signedtranscript');
         $this->assertSame(registry::VALID, registry::verify($t->code)->status);
-        unset($CFG->local_transcript_secret);
+        unset($CFG->local_signedtranscript_secret);
         $this->assertSame(registry::ALTERED, registry::verify($t->code)->status);
     }
 }

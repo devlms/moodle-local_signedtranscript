@@ -14,12 +14,12 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_transcript\event;
+namespace local_signedtranscript\event;
 
 /**
  * A transcript was issued.
  *
- * @package    local_transcript
+ * @package    local_signedtranscript
  * @copyright  2026 DevLMS <contact@devlms.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -30,7 +30,7 @@ class transcript_issued extends \core\event\base {
     protected function init() {
         $this->data['crud'] = 'c';
         $this->data['edulevel'] = self::LEVEL_OTHER;
-        $this->data['objecttable'] = 'local_transcript';
+        $this->data['objecttable'] = 'local_signedtranscript';
     }
 
     /**
@@ -39,7 +39,7 @@ class transcript_issued extends \core\event\base {
      * @return string
      */
     public static function get_name() {
-        return get_string('event_issued', 'local_transcript');
+        return get_string('event_issued', 'local_signedtranscript');
     }
 
     /**
@@ -57,7 +57,7 @@ class transcript_issued extends \core\event\base {
      * @return \moodle_url
      */
     public function get_url() {
-        return new \moodle_url('/local/transcript/index.php', ['userid' => $this->relateduserid]);
+        return new \moodle_url('/local/signedtranscript/index.php', ['userid' => $this->relateduserid]);
     }
 
     /**
@@ -66,6 +66,6 @@ class transcript_issued extends \core\event\base {
      * @return array
      */
     public static function get_objectid_mapping() {
-        return ['db' => 'local_transcript', 'restore' => \core\event\base::NOT_MAPPED];
+        return ['db' => 'local_signedtranscript', 'restore' => \core\event\base::NOT_MAPPED];
     }
 }

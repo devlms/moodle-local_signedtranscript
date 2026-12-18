@@ -15,9 +15,9 @@
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
 /**
- * Navigation for local_transcript.
+ * Navigation for local_signedtranscript.
  *
- * @package    local_transcript
+ * @package    local_signedtranscript
  * @copyright  2026 DevLMS <contact@devlms.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -31,17 +31,17 @@
  * @param stdClass|null $course
  * @return bool
  */
-function local_transcript_myprofile_navigation(\core_user\output\myprofile\tree $tree, $user, $iscurrentuser, $course) {
+function local_signedtranscript_myprofile_navigation(\core_user\output\myprofile\tree $tree, $user, $iscurrentuser, $course) {
     $sys = context_system::instance();
-    $own = $iscurrentuser && has_capability('local/transcript:issueown', $sys);
-    if (!$own && !has_capability('local/transcript:manage', $sys)) {
+    $own = $iscurrentuser && has_capability('local/signedtranscript:issueown', $sys);
+    if (!$own && !has_capability('local/signedtranscript:manage', $sys)) {
         return false;
     }
-    $url = new moodle_url('/local/transcript/index.php', $iscurrentuser ? [] : ['userid' => $user->id]);
+    $url = new moodle_url('/local/signedtranscript/index.php', $iscurrentuser ? [] : ['userid' => $user->id]);
     $tree->add_node(new \core_user\output\myprofile\node(
         'miscellaneous',
-        'local_transcript',
-        get_string('mytranscripts', 'local_transcript'),
+        'local_signedtranscript',
+        get_string('mytranscripts', 'local_signedtranscript'),
         null,
         $url
     ));

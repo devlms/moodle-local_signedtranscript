@@ -17,27 +17,27 @@
 /**
  * Revoke an issued transcript, with a reason.
  *
- * @package    local_transcript
+ * @package    local_signedtranscript
  * @copyright  2026 DevLMS <contact@devlms.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-use local_transcript\form\revoke_form;
-use local_transcript\local\registry;
+use local_signedtranscript\form\revoke_form;
+use local_signedtranscript\local\registry;
 
 require_once(__DIR__ . '/../../config.php');
 
 require_login(null, false);
 $sys = context_system::instance();
-require_capability('local/transcript:manage', $sys);
+require_capability('local/signedtranscript:manage', $sys);
 $id = required_param('id', PARAM_INT);
-$record = $DB->get_record('local_transcript', ['id' => $id], '*', MUST_EXIST);
-$back = new moodle_url('/local/transcript/index.php', ['userid' => $record->userid]);
+$record = $DB->get_record('local_signedtranscript', ['id' => $id], '*', MUST_EXIST);
+$back = new moodle_url('/local/signedtranscript/index.php', ['userid' => $record->userid]);
 
 $PAGE->set_context($sys);
-$PAGE->set_url(new moodle_url('/local/transcript/revoke.php', ['id' => $id]));
-$PAGE->set_title(get_string('revoke', 'local_transcript'));
-$PAGE->set_heading(get_string('revoke', 'local_transcript'));
+$PAGE->set_url(new moodle_url('/local/signedtranscript/revoke.php', ['id' => $id]));
+$PAGE->set_title(get_string('revoke', 'local_signedtranscript'));
+$PAGE->set_heading(get_string('revoke', 'local_signedtranscript'));
 
 $form = new revoke_form(null, ['id' => $id, 'code' => $record->code]);
 if ($form->is_cancelled()) {
@@ -46,7 +46,7 @@ if ($form->is_cancelled()) {
     registry::revoke($id, $data->reason);
     redirect(
         $back,
-        get_string('revokedtitle', 'local_transcript') . ': ' . $record->code,
+        get_string('revokedtitle', 'local_signedtranscript') . ': ' . $record->code,
         null,
         \core\output\notification::NOTIFY_SUCCESS
     );

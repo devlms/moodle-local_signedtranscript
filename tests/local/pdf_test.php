@@ -14,16 +14,16 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_transcript\local;
+namespace local_signedtranscript\local;
 
-#[\PHPUnit\Framework\Attributes\CoversClass(\local_transcript\local\pdf::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_signedtranscript\local\pdf::class)]
 /**
  * Tests for the transcript PDF.
  *
- * @package    local_transcript
+ * @package    local_signedtranscript
  * @copyright  2026 DevLMS <contact@devlms.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers     \local_transcript\local\pdf
+ * @covers     \local_signedtranscript\local\pdf
  */
 final class pdf_test extends \advanced_testcase {
     public function test_the_pdf_is_built_from_the_stored_copy(): void {

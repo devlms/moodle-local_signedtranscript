@@ -14,16 +14,16 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_transcript\output;
+namespace local_signedtranscript\output;
 
-#[\PHPUnit\Framework\Attributes\CoversClass(\local_transcript\output\transcript::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_signedtranscript\output\transcript::class)]
 /**
  * Tests for the transcript template context.
  *
- * @package    local_transcript
+ * @package    local_signedtranscript
  * @copyright  2026 DevLMS <contact@devlms.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers     \local_transcript\output\transcript
+ * @covers     \local_signedtranscript\output\transcript
  */
 final class transcript_test extends \advanced_testcase {
     public function test_context_formats_dates_and_hides_empty_grade_column(): void {

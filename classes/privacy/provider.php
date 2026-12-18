@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_transcript\privacy;
+namespace local_signedtranscript\privacy;
 
 use core_privacy\local\metadata\collection;
 use core_privacy\local\request\approved_contextlist;
@@ -31,7 +31,7 @@ use core_privacy\local\request\writer;
  * member who issued or revoked one only removes their id: the signature does not cover it, so the
  * transcript still verifies.
  *
- * @package    local_transcript
+ * @package    local_signedtranscript
  * @copyright  2026 DevLMS <contact@devlms.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -46,7 +46,7 @@ class provider implements
      * @return collection
      */
     public static function get_metadata(collection $collection): collection {
-        $collection->add_database_table('local_transcript', [
+        $collection->add_database_table('local_signedtranscript', [
             'userid' => 'privacy:metadata:transcript:userid',
             'code' => 'privacy:metadata:transcript:code',
             'payload' => 'privacy:metadata:transcript:payload',
@@ -69,7 +69,7 @@ class provider implements
         $list = new contextlist();
         $list->add_from_sql(
             "SELECT ctx.id
-                               FROM {local_transcript} t
+                               FROM {local_signedtranscript} t
                                JOIN {context} ctx ON ctx.instanceid = t.userid AND ctx.contextlevel = :lvl
                               WHERE t.userid = :u1 OR t.issuedby = :u2 OR t.revokedby = :u3",
             ['lvl' => CONTEXT_USER, 'u1' => $userid, 'u2' => $userid, 'u3' => $userid]
@@ -90,7 +90,7 @@ class provider implements
         foreach (['userid', 'issuedby', 'revokedby'] as $field) {
             $userlist->add_from_sql(
                 $field,
-                "SELECT $field FROM {local_transcript} WHERE userid = :s AND $field > 0",
+                "SELECT $field FROM {local_signedtranscript} WHERE userid = :s AND $field > 0",
                 ['s' => $ctx->instanceid]
             );
         }
@@ -109,7 +109,7 @@ class provider implements
                 continue;
             }
             $rows = $DB->get_records_select(
-                'local_transcript',
+                'local_signedtranscript',
                 'userid = :s AND (userid = :u1 OR issuedby = :u2 OR revokedby = :u3)',
                 ['s' => $ctx->instanceid, 'u1' => $userid, 'u2' => $userid, 'u3' => $userid],
                 'id'
@@ -127,7 +127,7 @@ class provider implements
                     $data->student = $payload->student ?? null;
                     $data->courses = $payload->courses ?? [];
                 }
-                writer::with_context($ctx)->export_data([get_string('pluginname', 'local_transcript'), $r->code], $data);
+                writer::with_context($ctx)->export_data([get_string('pluginname', 'local_signedtranscript'), $r->code], $data);
             }
         }
     }
@@ -140,7 +140,7 @@ class provider implements
     public static function delete_data_for_all_users_in_context(\context $context) {
         global $DB;
         if ($context instanceof \context_user) {
-            $DB->delete_records('local_transcript', ['userid' => $context->instanceid]);
+            $DB->delete_records('local_signedtranscript', ['userid' => $context->instanceid]);
         }
     }
 
@@ -177,14 +177,14 @@ class provider implements
             return;
         }
         if (in_array((int) $ctx->instanceid, array_map('intval', $userids), true)) {
-            $DB->delete_records('local_transcript', ['userid' => $ctx->instanceid]);
+            $DB->delete_records('local_signedtranscript', ['userid' => $ctx->instanceid]);
             return;
         }
         [$in, $params] = $DB->get_in_or_equal($userids, SQL_PARAMS_NAMED);
         $params['s'] = $ctx->instanceid;
-        $DB->execute("UPDATE {local_transcript} SET issuedby = 0 WHERE userid = :s AND issuedby $in", $params);
+        $DB->execute("UPDATE {local_signedtranscript} SET issuedby = 0 WHERE userid = :s AND issuedby $in", $params);
         [$in, $params] = $DB->get_in_or_equal($userids, SQL_PARAMS_NAMED);
         $params['s'] = $ctx->instanceid;
-        $DB->execute("UPDATE {local_transcript} SET revokedby = 0 WHERE userid = :s AND revokedby $in", $params);
+        $DB->execute("UPDATE {local_signedtranscript} SET revokedby = 0 WHERE userid = :s AND revokedby $in", $params);
     }
 }

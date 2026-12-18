@@ -17,7 +17,7 @@
 /**
  * Creates the signing secret on install.
  *
- * @package    local_transcript
+ * @package    local_signedtranscript
  * @copyright  2026 DevLMS <contact@devlms.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -25,6 +25,6 @@
 /**
  * Create the secret transcripts are signed with.
  */
-function xmldb_local_transcript_install() {
-    \local_transcript\local\registry::secret();
+function xmldb_local_signedtranscript_install() {
+    \local_signedtranscript\local\registry::secret();
 }

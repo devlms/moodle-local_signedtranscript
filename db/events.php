@@ -15,9 +15,9 @@
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
 /**
- * Event observers for local_transcript.
+ * Event observers for local_signedtranscript.
  *
- * @package    local_transcript
+ * @package    local_signedtranscript
  * @copyright  2026 DevLMS <contact@devlms.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -27,6 +27,6 @@ defined('MOODLE_INTERNAL') || die();
 $observers = [
     [
         'eventname' => '\\core\\event\\user_deleted',
-        'callback' => '\\local_transcript\\observer::user_deleted',
+        'callback' => '\\local_signedtranscript\\observer::user_deleted',
     ],
 ];

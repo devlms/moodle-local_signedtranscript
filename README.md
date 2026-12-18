@@ -1,13 +1,13 @@
-# Verifiable transcripts for Moodle (local_transcript)
+# Verifiable transcripts for Moodle (local_signedtranscript)
 
-[![CI](https://github.com/devlms/moodle-local_transcript/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/devlms/moodle-local_transcript/actions/workflows/ci.yml)
-[![PHPUnit + Behat](https://img.shields.io/endpoint?url=https%3A%2F%2Fdevlms.github.io%2Fmoodle-local_transcript%2Fbadges%2Fmoodle.json)](https://devlms.github.io/moodle-local_transcript/)
-[![PHP coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fdevlms.github.io%2Fmoodle-local_transcript%2Fbadges%2Fphp-coverage.json)](https://devlms.github.io/moodle-local_transcript/php-coverage/)
+[![CI](https://github.com/devlms/moodle-local_signedtranscript/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/devlms/moodle-local_signedtranscript/actions/workflows/ci.yml)
+[![PHPUnit + Behat](https://img.shields.io/endpoint?url=https%3A%2F%2Fdevlms.github.io%2Fmoodle-local_signedtranscript%2Fbadges%2Fmoodle.json)](https://devlms.github.io/moodle-local_signedtranscript/)
+[![PHP coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fdevlms.github.io%2Fmoodle-local_signedtranscript%2Fbadges%2Fphp-coverage.json)](https://devlms.github.io/moodle-local_signedtranscript/php-coverage/)
 [![Moodle](https://img.shields.io/badge/Moodle-4.5%20to%205.3-f98012)](https://moodledev.io/general/releases)
 [![PHP](https://img.shields.io/badge/PHP-8.1%20to%208.4-777bb4)](https://www.php.net/supported-versions.php)
 [![License: GPL v3](https://img.shields.io/badge/license-GPL%20v3-blue)](LICENSE)
 [![Maturity](https://img.shields.io/badge/maturity-stable-green)](version.php)
-[![Sponsor](https://img.shields.io/badge/sponsor-this%20plugin-2438ff)](https://devlms.com/sponsors/?plugin=local_transcript)
+[![Sponsor](https://img.shields.io/badge/sponsor-this%20plugin-2438ff)](https://devlms.com/sponsors/?plugin=local_signedtranscript)
 
 A student issues a transcript of the courses they completed, with final grades and completion dates. It gets a code like `K7QM-4XRT-9HCP` and a PDF with a QR code. An employer or another school types the code (or scans it) on a public page, without an account, and sees exactly what was issued and whether it is still valid.
 
@@ -35,7 +35,7 @@ Moodle core has badges and course completion, and certificate plugins cover one 
 
 ## How verification works
 
-When a transcript is issued, the plugin stores the student's name, ID number, courses, grades and dates as they are at that moment, and signs the code, student, time and data with HMAC-SHA256. The secret is created on install and never leaves the site. It is stored in the plugin settings; for a stronger setup put it in `config.php` as `$CFG->local_transcript_secret` (at least 32 characters), so someone with only database access cannot re-sign a record. Signing protects the stored data against edits, not against someone who controls the whole server. The verify page recomputes the signature: if someone changes a grade in the stored copy, the page says the record was altered instead of showing it. Codes use 12 characters from a 32 letter alphabet without 0, O, 1 and I, so they are easy to read out, and there are far too many to guess (32 to the power of 12).
+When a transcript is issued, the plugin stores the student's name, ID number, courses, grades and dates as they are at that moment, and signs the code, student, time and data with HMAC-SHA256. The secret is created on install and never leaves the site. It is stored in the plugin settings; for a stronger setup put it in `config.php` as `$CFG->local_signedtranscript_secret` (at least 32 characters), so someone with only database access cannot re-sign a record. Signing protects the stored data against edits, not against someone who controls the whole server. The verify page recomputes the signature: if someone changes a grade in the stored copy, the page says the record was altered instead of showing it. Codes use 12 characters from a 32 letter alphabet without 0, O, 1 and I, so they are easy to read out, and there are far too many to guess (32 to the power of 12).
 
 Revoking keeps the record, so anyone who checks a revoked transcript finds out it was revoked; the page then shows the status only, not the contents. Deleting a student's account revokes their transcripts. Deleting a student under the privacy API deletes their transcripts, and their codes stop verifying. Grades hidden in the gradebook, or in courses that hide grades from students, never go on a transcript.
 
@@ -45,26 +45,26 @@ Revoking keeps the record, so anyone who checks a revoked transcript finds out i
 
 Needs Moodle 4.5 to 5.3.
 
-1. Download the zip from [Releases](https://github.com/devlms/moodle-local_transcript/releases) and install it under Site administration, Plugins, Install plugins. Or clone it:
+1. Download the zip from [Releases](https://github.com/devlms/moodle-local_signedtranscript/releases) and install it under Site administration, Plugins, Install plugins. Or clone it:
 
    ```bash
    # Moodle 4.5 and 5.0
-   git clone https://github.com/devlms/moodle-local_transcript.git local/transcript
+   git clone https://github.com/devlms/moodle-local_signedtranscript.git local/signedtranscript
    # Moodle 5.1 and later
-   git clone https://github.com/devlms/moodle-local_transcript.git public/local/transcript
+   git clone https://github.com/devlms/moodle-local_signedtranscript.git public/local/signedtranscript
    ```
 
 2. Visit Site administration, Notifications to finish the install.
-3. Set the institution name under Site administration, Plugins, Local plugins, Verifiable transcripts. Students find "Transcripts" on their profile page. The verify page is `/local/transcript/verify.php`.
+3. Set the institution name under Site administration, Plugins, Local plugins, Verifiable transcripts. Students find "Transcripts" on their profile page. The verify page is `/local/signedtranscript/verify.php`.
 
 ## Permissions
 
 | Capability | Default roles | Allows |
 | --- | --- | --- |
-| `local/transcript:issueown` | Authenticated user | Issue and download your own transcript |
-| `local/transcript:manage` | Manager | Issue for any student, see every transcript, revoke |
+| `local/signedtranscript:issueown` | Authenticated user | Issue and download your own transcript |
+| `local/signedtranscript:manage` | Manager | Issue for any student, see every transcript, revoke |
 
-Remove `local/transcript:issueown` from the Authenticated user role if only the registry should issue transcripts.
+Remove `local/signedtranscript:issueown` from the Authenticated user role if only the registry should issue transcripts.
 
 ## Privacy
 
@@ -72,7 +72,7 @@ A student's data request covers every transcript issued for them, with its conte
 
 ## Tests
 
-PHPUnit covers which courses go on a transcript (completed, graded, hidden, other students), plain-text names, issuing, the frozen copy, tampering with the stored data, a changed secret, revoking, unknown codes and the privacy provider. The PDF test only checks that a PDF is produced; its layout is checked by eye. Behat walks a student through issuing, a logged out visitor through verifying, and a manager through revoking, in a real browser with Moodle's accessibility checks on. CI runs on Moodle 4.5 to 5.3 with PostgreSQL and MariaDB: [reports](https://devlms.github.io/moodle-local_transcript/).
+PHPUnit covers which courses go on a transcript (completed, graded, hidden, other students), plain-text names, issuing, the frozen copy, tampering with the stored data, a changed secret, revoking, unknown codes and the privacy provider. The PDF test only checks that a PDF is produced; its layout is checked by eye. Behat walks a student through issuing, a logged out visitor through verifying, and a manager through revoking, in a real browser with Moodle's accessibility checks on. CI runs on Moodle 4.5 to 5.3 with PostgreSQL and MariaDB: [reports](https://devlms.github.io/moodle-local_signedtranscript/).
 
 ## Who made it
 
@@ -81,7 +81,7 @@ PHPUnit covers which courses go on a transcript (completed, graded, hidden, othe
 ## Sponsors
 
 <!-- sponsors:start -->
-No sponsors yet. [Sponsor this plugin](https://devlms.com/sponsors/?plugin=local_transcript): your name or logo, with a link to your site, goes here and on [devlms.com/sponsors](https://devlms.com/sponsors/).
+No sponsors yet. [Sponsor this plugin](https://devlms.com/sponsors/?plugin=local_signedtranscript): your name or logo, with a link to your site, goes here and on [devlms.com/sponsors](https://devlms.com/sponsors/).
 <!-- sponsors:end -->
 
 ## License

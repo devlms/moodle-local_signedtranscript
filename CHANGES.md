@@ -1,5 +1,9 @@
 # Changes
 
+## 1.2.0 (2026-12-18)
+
+Renamed from local_transcript to local_signedtranscript, because an older project already used that name and a Moodle site can hold only one plugin per name. Features are the same. To Moodle this is a new plugin: it does not take over data or settings from local_transcript.
+
 ## 1.1.0 (2026-11-08)
 
 Redesigned pages, same features.

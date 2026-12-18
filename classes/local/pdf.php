@@ -14,12 +14,12 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_transcript\local;
+namespace local_signedtranscript\local;
 
 /**
  * Builds the PDF of an issued transcript, from the stored copy, never from live grades.
  *
- * @package    local_transcript
+ * @package    local_signedtranscript
  * @copyright  2026 DevLMS <contact@devlms.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -27,7 +27,7 @@ class pdf {
     /**
      * The PDF as a string.
      *
-     * @param \stdClass $record A local_transcript row.
+     * @param \stdClass $record A local_signedtranscript row.
      * @return string
      */
     public static function build(\stdClass $record): string {
@@ -38,8 +38,8 @@ class pdf {
         $url = registry::verify_url($record->code)->out(false);
 
         $doc = new \pdf('P', 'mm', 'A4');
-        $doc->SetTitle(get_string('transcriptfor', 'local_transcript', $data['student']['fullname']));
-        $doc->SetCreator('local_transcript');
+        $doc->SetTitle(get_string('transcriptfor', 'local_signedtranscript', $data['student']['fullname']));
+        $doc->SetCreator('local_signedtranscript');
         $doc->setPrintHeader(false);
         $doc->setPrintFooter(false);
         $doc->SetMargins(18, 18, 18);
@@ -48,11 +48,11 @@ class pdf {
         $doc->SetFont('freesans', 'B', 16);
         $doc->Cell(0, 9, $data['institution'], 0, 1);
         $doc->SetFont('freesans', '', 11);
-        $doc->Cell(0, 6, get_string('transcriptfor', 'local_transcript', $data['student']['fullname']), 0, 1);
+        $doc->Cell(0, 6, get_string('transcriptfor', 'local_signedtranscript', $data['student']['fullname']), 0, 1);
         if ($data['student']['idnumber'] !== '') {
-            $doc->Cell(0, 6, get_string('studentid', 'local_transcript') . ': ' . $data['student']['idnumber'], 0, 1);
+            $doc->Cell(0, 6, get_string('studentid', 'local_signedtranscript') . ': ' . $data['student']['idnumber'], 0, 1);
         }
-        $doc->Cell(0, 6, get_string('issuedon', 'local_transcript') . ': ' . userdate($record->timecreated, $fmt), 0, 1);
+        $doc->Cell(0, 6, get_string('issuedon', 'local_signedtranscript') . ': ' . userdate($record->timecreated, $fmt), 0, 1);
         $doc->Ln(4);
 
         $grades = (bool) array_filter(array_column($data['courses'], 'grade'), fn($g) => $g !== '');
@@ -64,12 +64,12 @@ class pdf {
                 . '<td width="25%">' . ($c['completed'] ? userdate($c['completed'], $fmt) : '') . '</td></tr>';
         }
         if ($rows === '') {
-            $rows = '<tr><td>' . s(get_string('nocourses', 'local_transcript')) . '</td></tr>';
+            $rows = '<tr><td>' . s(get_string('nocourses', 'local_signedtranscript')) . '</td></tr>';
         }
         $head = '<tr style="background-color:#eeeeee;"><th width="' . ($grades ? '60%' : '75%') . '"><b>'
-            . s(get_string('course', 'local_transcript')) . '</b></th>'
-            . ($grades ? '<th width="15%"><b>' . s(get_string('grade', 'local_transcript')) . '</b></th>' : '')
-            . '<th width="25%"><b>' . s(get_string('completed', 'local_transcript')) . '</b></th></tr>';
+            . s(get_string('course', 'local_signedtranscript')) . '</b></th>'
+            . ($grades ? '<th width="15%"><b>' . s(get_string('grade', 'local_signedtranscript')) . '</b></th>' : '')
+            . '<th width="25%"><b>' . s(get_string('completed', 'local_signedtranscript')) . '</b></th></tr>';
         $doc->SetFont('freesans', '', 10);
         $doc->writeHTML('<table cellpadding="4" border="0.2">' . $head . $rows . '</table>', true, false, true);
 
@@ -78,9 +78,9 @@ class pdf {
         $doc->write2DBarcode($url, 'QRCODE,M', 18, $y, 32, 32);
         $doc->SetXY(56, $y + 4);
         $doc->SetFont('freesans', 'B', 12);
-        $doc->Cell(0, 7, get_string('code', 'local_transcript') . ': ' . $record->code, 0, 2);
+        $doc->Cell(0, 7, get_string('code', 'local_signedtranscript') . ': ' . $record->code, 0, 2);
         $doc->SetFont('freesans', '', 9);
-        $doc->MultiCell(0, 5, get_string('scan', 'local_transcript') . ' ' . $url, 0, 'L', false, 1, 56);
+        $doc->MultiCell(0, 5, get_string('scan', 'local_signedtranscript') . ' ' . $url, 0, 'L', false, 1, 56);
         return $doc->Output('', 'S');
     }
 

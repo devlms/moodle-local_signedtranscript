@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_transcript\local;
+namespace local_signedtranscript\local;
 
 /**
  * Issues, verifies and revokes transcripts.
@@ -23,7 +23,7 @@ namespace local_transcript\local;
  * secret only this site knows. Verifying recomputes the signature, so a record edited in the database
  * shows as altered, and later grade changes never change a transcript that was already issued.
  *
- * @package    local_transcript
+ * @package    local_signedtranscript
  * @copyright  2026 DevLMS <contact@devlms.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -43,7 +43,7 @@ class registry {
     /**
      * The site's signing secret.
      *
-     * $CFG->local_transcript_secret in config.php wins, so the secret can live outside the database.
+     * $CFG->local_signedtranscript_secret in config.php wins, so the secret can live outside the database.
      * Otherwise it is created in the plugin config the first time it is needed. Once transcripts exist a
      * missing secret is an error, never a new secret: a new one would mark every transcript as altered.
      *
@@ -51,16 +51,16 @@ class registry {
      */
     public static function secret(): string {
         global $CFG, $DB;
-        if (!empty($CFG->local_transcript_secret) && strlen((string) $CFG->local_transcript_secret) >= 32) {
-            return (string) $CFG->local_transcript_secret;
+        if (!empty($CFG->local_signedtranscript_secret) && strlen((string) $CFG->local_signedtranscript_secret) >= 32) {
+            return (string) $CFG->local_signedtranscript_secret;
         }
-        $secret = (string) get_config('local_transcript', 'secret');
+        $secret = (string) get_config('local_signedtranscript', 'secret');
         if (strlen($secret) < 32) {
-            if ($DB->record_exists('local_transcript', [])) {
-                throw new \moodle_exception('error:nosecret', 'local_transcript');
+            if ($DB->record_exists('local_signedtranscript', [])) {
+                throw new \moodle_exception('error:nosecret', 'local_signedtranscript');
             }
             $secret = bin2hex(random_bytes(32));
-            set_config('secret', $secret, 'local_transcript');
+            set_config('secret', $secret, 'local_signedtranscript');
         }
         return $secret;
     }
@@ -81,8 +81,8 @@ class registry {
             'timecreated' => time(),
         ];
         $record->signature = self::sign($record);
-        $record->id = $DB->insert_record('local_transcript', $record);
-        \local_transcript\event\transcript_issued::create([
+        $record->id = $DB->insert_record('local_signedtranscript', $record);
+        \local_signedtranscript\event\transcript_issued::create([
             'objectid' => $record->id,
             'relateduserid' => $userid,
             'context' => \context_system::instance(),
@@ -99,7 +99,7 @@ class registry {
     public static function verify(string $code): \stdClass {
         global $DB;
         $code = self::normalise($code);
-        $record = $code === null ? false : $DB->get_record('local_transcript', ['code' => $code]);
+        $record = $code === null ? false : $DB->get_record('local_signedtranscript', ['code' => $code]);
         if (!$record) {
             return (object) ['status' => self::UNKNOWN, 'record' => null, 'data' => null];
         }
@@ -121,13 +121,13 @@ class registry {
      */
     public static function revoke(int $id, string $reason): void {
         global $DB, $USER;
-        $record = $DB->get_record('local_transcript', ['id' => $id], '*', MUST_EXIST);
+        $record = $DB->get_record('local_signedtranscript', ['id' => $id], '*', MUST_EXIST);
         if ($record->timerevoked) {
             return;
         }
-        $DB->update_record('local_transcript', (object) ['id' => $id, 'revokedby' => (int) $USER->id,
+        $DB->update_record('local_signedtranscript', (object) ['id' => $id, 'revokedby' => (int) $USER->id,
             'revokedreason' => trim($reason), 'timerevoked' => time()]);
-        \local_transcript\event\transcript_revoked::create([
+        \local_signedtranscript\event\transcript_revoked::create([
             'objectid' => $id,
             'relateduserid' => $record->userid,
             'context' => \context_system::instance(),
@@ -143,7 +143,7 @@ class registry {
     public static function revoke_all_for_user(int $userid): void {
         global $DB;
         $DB->set_field_select(
-            'local_transcript',
+            'local_signedtranscript',
             'timerevoked',
             time(),
             'userid = :userid AND (timerevoked IS NULL OR timerevoked = 0)',
@@ -158,7 +158,7 @@ class registry {
      * @return \moodle_url
      */
     public static function verify_url(string $code): \moodle_url {
-        return new \moodle_url('/local/transcript/verify.php', ['code' => $code]);
+        return new \moodle_url('/local/signedtranscript/verify.php', ['code' => $code]);
     }
 
     /**
@@ -199,7 +199,7 @@ class registry {
                 $chars .= self::ALPHABET[random_int(0, strlen(self::ALPHABET) - 1)];
             }
             $code = implode('-', str_split($chars, 4));
-        } while ($DB->record_exists('local_transcript', ['code' => $code]));
+        } while ($DB->record_exists('local_signedtranscript', ['code' => $code]));
         return $code;
     }
 }
