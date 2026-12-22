@@ -5,6 +5,7 @@
 - A student's transcripts and the registrar's list use the short date, clear buttons, and mark a revoked or altered transcript in red.
 - On a phone, each table row reads as a card, so no column or button is cut off. Screen readers still get a table.
 - Colours follow the site theme on Moodle 5.x.
+- The transcript and the public check page follow a dark theme.
 
 ## 1.2.0 (2026-12-18)
 

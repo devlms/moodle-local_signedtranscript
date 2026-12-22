@@ -2,9 +2,9 @@
 .local-signedtranscript-sheet {
     max-width: 46rem;
     margin: 1.5rem 0 2rem;
-    border: 1px solid #d5d9de;
+    border: 1px solid var(--bs-border-color, #d5d9de);
     border-radius: 2px;
-    background: #fff;
+    background: var(--bs-body-bg, #fff);
     box-shadow: 0 1px 0 #e9ecef, 0 12px 28px -18px rgba(29, 33, 37, .35);
 }
 
@@ -13,20 +13,20 @@
     gap: .9rem;
     align-items: flex-start;
     padding: 1.1rem 1.5rem;
-    border-bottom: 1px solid #d5d9de;
+    border-bottom: 1px solid var(--bs-border-color, #d5d9de);
 }
 
 .local-signedtranscript-sheet.is-valid .local-signedtranscript-verdict {
-    background: #f4faf3;
+    background: var(--bs-success-bg-subtle, #f4faf3);
 }
 
 .local-signedtranscript-sheet.is-revoked .local-signedtranscript-verdict,
 .local-signedtranscript-sheet.is-altered .local-signedtranscript-verdict {
-    background: #fdf3f2;
+    background: var(--bs-danger-bg-subtle, #fdf3f2);
 }
 
 .local-signedtranscript-sheet.is-unknown .local-signedtranscript-verdict {
-    background: #fdf8ef;
+    background: var(--bs-warning-bg-subtle, #fdf8ef);
 }
 
 .local-signedtranscript-sheet.is-revoked,
@@ -44,7 +44,7 @@
     height: 2.5rem;
     border: 2px solid currentColor;
     border-radius: 50%;
-    color: #6a737b;
+    color: var(--bs-secondary-color, #6a737b);
 }
 
 .local-signedtranscript-sheet.is-valid .local-signedtranscript-seal {
@@ -69,7 +69,7 @@
 
 .local-signedtranscript-verdict-text {
     margin: .2rem 0 0;
-    color: #343a40;
+    color: var(--bs-body-color, #343a40);
 }
 
 .local-signedtranscript-sheet .local-signedtranscript {
@@ -130,7 +130,7 @@
 
 .local-signedtranscript-courses td {
     padding: .55rem .5rem .55rem 0;
-    border-bottom: 1px solid #e9ecef;
+    border-bottom: 1px solid var(--bs-border-color, #e9ecef);
     vertical-align: top;
 }
 
