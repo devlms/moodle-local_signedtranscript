@@ -1,5 +1,11 @@
 # Changes
 
+## Unreleased
+
+- A student's transcripts and the registrar's list use the short date, clear buttons, and mark a revoked or altered transcript in red.
+- On a phone, each table row reads as a card, so no column or button is cut off. Screen readers still get a table.
+- Colours follow the site theme on Moodle 5.x.
+
 ## 1.2.0 (2026-12-18)
 
 Renamed from local_transcript to local_signedtranscript, because an older project already used that name and a Moodle site can hold only one plugin per name. Features are the same. To Moodle this is a new plugin: it does not take over data or settings from local_transcript.

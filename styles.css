@@ -14,22 +14,18 @@
     align-items: flex-start;
     padding: 1.1rem 1.5rem;
     border-bottom: 1px solid #d5d9de;
-    border-left: 6px solid #6a737b;
 }
 
 .local-signedtranscript-sheet.is-valid .local-signedtranscript-verdict {
-    border-left-color: #357a32;
     background: #f4faf3;
 }
 
 .local-signedtranscript-sheet.is-revoked .local-signedtranscript-verdict,
 .local-signedtranscript-sheet.is-altered .local-signedtranscript-verdict {
-    border-left-color: #ca3120;
     background: #fdf3f2;
 }
 
 .local-signedtranscript-sheet.is-unknown .local-signedtranscript-verdict {
-    border-left-color: #b26b00;
     background: #fdf8ef;
 }
 
@@ -52,12 +48,12 @@
 }
 
 .local-signedtranscript-sheet.is-valid .local-signedtranscript-seal {
-    color: #357a32;
+    color: var(--bs-success, #357a32);
 }
 
 .local-signedtranscript-sheet.is-revoked .local-signedtranscript-seal,
 .local-signedtranscript-sheet.is-altered .local-signedtranscript-seal {
-    color: #ca3120;
+    color: var(--bs-danger, #ca3120);
 }
 
 .local-signedtranscript-seal .icon {
@@ -103,7 +99,7 @@
 }
 
 .local-signedtranscript-facts dt {
-    color: #5b6269;
+    color: var(--bs-secondary-color, #5b6269);
     font-size: .8125rem;
     font-weight: 400;
 }
@@ -126,7 +122,7 @@
 .local-signedtranscript-courses th {
     padding: .4rem .5rem .4rem 0;
     border-bottom: 1px solid #1d2125;
-    color: #5b6269;
+    color: var(--bs-secondary-color, #5b6269);
     font-size: .8125rem;
     font-weight: 600;
     text-align: left;
@@ -146,7 +142,7 @@
 
 .local-signedtranscript-short {
     margin-right: .35rem;
-    color: #5b6269;
+    color: var(--bs-secondary-color, #5b6269);
     font-size: .875rem;
     font-weight: 600;
 }
@@ -156,5 +152,125 @@
     .local-signedtranscript-verdict {
         padding-right: 1rem;
         padding-left: 1rem;
+    }
+}
+
+.local-signedtranscript-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+}
+
+.local-signedtranscript-list {
+    margin-top: 1.25rem;
+}
+
+.local-signedtranscript-state.is-problem {
+    color: var(--bs-danger, #ca3120);
+    font-weight: 600;
+}
+
+.local-signedtranscript-actions .btn {
+    margin: 0 .25rem .25rem 0;
+}
+
+/* Phones: every row reads as a card, so no column or button is cut off. */
+@media (max-width: 767.98px) {
+    .local-signedtranscript-courses,
+    .local-signedtranscript-courses tbody,
+    .local-signedtranscript-courses tr,
+    .local-signedtranscript-courses tbody th,
+    .local-signedtranscript-courses tbody td {
+        display: block;
+        width: 100%;
+    }
+
+    .local-signedtranscript-courses thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+    }
+
+    .local-signedtranscript-courses tbody tr {
+        padding: .75rem .5rem;
+        border-bottom: 1px solid var(--bs-border-color, #dee2e6);
+    }
+
+    .local-signedtranscript-courses tbody th,
+    .local-signedtranscript-courses tbody td {
+        padding: .2rem 0;
+        border: 0;
+        background: none;
+        text-align: start;
+        white-space: normal;
+    }
+
+    .local-signedtranscript-courses tbody td[data-label] {
+        display: grid;
+        grid-template-columns: 8.5rem minmax(0, 1fr);
+        gap: .75rem;
+        align-items: baseline;
+        justify-items: start;
+    }
+
+    .local-signedtranscript-courses tbody td[data-label]::before {
+        content: attr(data-label);
+        color: var(--bs-secondary-color, #5b6269);
+        font-size: .875rem;
+        font-weight: 400;
+    }
+}
+
+/* Phones: every row reads as a card, so no column or button is cut off. */
+@media (max-width: 767.98px) {
+    .local-signedtranscript-list,
+    .local-signedtranscript-list tbody,
+    .local-signedtranscript-list tr,
+    .local-signedtranscript-list tbody th,
+    .local-signedtranscript-list tbody td {
+        display: block;
+        width: 100%;
+    }
+
+    .local-signedtranscript-list thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+    }
+
+    .local-signedtranscript-list tbody tr {
+        padding: .75rem .5rem;
+        border-bottom: 1px solid var(--bs-border-color, #dee2e6);
+    }
+
+    .local-signedtranscript-list tbody th,
+    .local-signedtranscript-list tbody td {
+        padding: .2rem 0;
+        border: 0;
+        background: none;
+        text-align: start;
+        white-space: normal;
+    }
+
+    .local-signedtranscript-list tbody td[data-label] {
+        display: grid;
+        grid-template-columns: 8.5rem minmax(0, 1fr);
+        gap: .75rem;
+        align-items: baseline;
+        justify-items: start;
+    }
+
+    .local-signedtranscript-list tbody td[data-label]::before {
+        content: attr(data-label);
+        color: var(--bs-secondary-color, #5b6269);
+        font-size: .875rem;
+        font-weight: 400;
     }
 }

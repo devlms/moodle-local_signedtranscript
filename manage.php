@@ -61,18 +61,20 @@ echo html_writer::end_tag('form');
 if (!$rows) {
     echo $OUTPUT->notification(get_string('notranscripts', 'local_signedtranscript'), 'info', false);
 } else {
-    $table = new html_table();
-    $table->head = [get_string('student', 'local_signedtranscript'), get_string('code', 'local_signedtranscript'),
-        get_string('issuedon', 'local_signedtranscript'), get_string('status', 'local_signedtranscript')];
+    $list = [];
     foreach ($rows as $r) {
-        $table->data[] = [
-            html_writer::link(new moodle_url('/local/signedtranscript/index.php', ['userid' => $r->userid]), fullname($r)),
-            html_writer::link(registry::verify_url($r->code), html_writer::tag('code', s($r->code))),
-            userdate($r->timecreated),
-            get_string(registry::verify($r->code)->status . 'title', 'local_signedtranscript'),
+        $status = registry::verify($r->code)->status;
+        $list[] = [
+            'student' => fullname($r),
+            'studenturl' => (new moodle_url('/local/signedtranscript/index.php', ['userid' => $r->userid]))->out(false),
+            'code' => $r->code,
+            'verifyurl' => registry::verify_url($r->code)->out(false),
+            'issued' => userdate($r->timecreated, get_string('strftimedate', 'langconfig')),
+            'status' => get_string($status . 'title', 'local_signedtranscript'),
+            'valid' => $status === 'valid',
         ];
     }
-    echo html_writer::table($table);
+    echo $OUTPUT->render_from_template('local_signedtranscript/list', ['showstudent' => true, 'rows' => $list]);
     echo $OUTPUT->paging_bar($total, $page, $perpage, new moodle_url($PAGE->url, ['q' => $q]));
 }
 echo $OUTPUT->footer();

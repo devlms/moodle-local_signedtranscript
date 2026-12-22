@@ -55,26 +55,21 @@ echo $OUTPUT->header();
 
 $rows = $DB->get_records('local_signedtranscript', ['userid' => $userid], 'timecreated DESC, id DESC');
 if ($rows) {
-    $table = new html_table();
-    $table->head = [get_string('code', 'local_signedtranscript'), get_string('issuedon', 'local_signedtranscript'),
-        get_string('status', 'local_signedtranscript'), ''];
+    $list = [];
     foreach ($rows as $r) {
         $status = registry::verify($r->code)->status;
-        $actions = [html_writer::link(
-            new moodle_url('/local/signedtranscript/download.php', ['id' => $r->id]),
-            get_string('download', 'local_signedtranscript')
-        ),
-            html_writer::link(registry::verify_url($r->code), get_string('checkonline', 'local_signedtranscript'))];
-        if ($manage && !$r->timerevoked) {
-            $actions[] = html_writer::link(
-                new moodle_url('/local/signedtranscript/revoke.php', ['id' => $r->id]),
-                get_string('revoke', 'local_signedtranscript')
-            );
-        }
-        $table->data[] = [html_writer::tag('code', s($r->code)), userdate($r->timecreated),
-            get_string($status . 'title', 'local_signedtranscript'), implode(' · ', $actions)];
+        $list[] = [
+            'code' => $r->code,
+            'verifyurl' => registry::verify_url($r->code)->out(false),
+            'issued' => userdate($r->timecreated, get_string('strftimedate', 'langconfig')),
+            'status' => get_string($status . 'title', 'local_signedtranscript'),
+            'valid' => $status === 'valid',
+            'downloadurl' => (new moodle_url('/local/signedtranscript/download.php', ['id' => $r->id]))->out(false),
+            'revokeurl' => $manage && !$r->timerevoked
+                ? (new moodle_url('/local/signedtranscript/revoke.php', ['id' => $r->id]))->out(false) : null,
+        ];
     }
-    echo html_writer::table($table);
+    echo $OUTPUT->render_from_template('local_signedtranscript/list', ['showstudent' => false, 'rows' => $list]);
 } else {
     echo $OUTPUT->notification(get_string('notranscripts', 'local_signedtranscript'), 'info', false);
 }
