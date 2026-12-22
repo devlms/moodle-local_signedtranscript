@@ -32,25 +32,25 @@
         ]
     }
 }}
-<table role="table" class="table generaltable local-signedtranscript-list">
-    <thead role="rowgroup">
-        <tr role="row">
-            {{#showstudent}}<th scope="col" role="columnheader">{{#str}}student, local_signedtranscript{{/str}}</th>{{/showstudent}}
-            <th scope="col" role="columnheader">{{#str}}code, local_signedtranscript{{/str}}</th>
-            <th scope="col" role="columnheader">{{#str}}issuedon, local_signedtranscript{{/str}}</th>
-            <th scope="col" role="columnheader">{{#str}}status, local_signedtranscript{{/str}}</th>
-            {{^showstudent}}<th scope="col" role="columnheader"><span class="local-signedtranscript-sr">{{#str}}actions{{/str}}</span></th>{{/showstudent}}
+<table class="table generaltable local-signedtranscript-list">
+    <thead>
+        <tr>
+            {{#showstudent}}<th scope="col">{{#str}}student, local_signedtranscript{{/str}}</th>{{/showstudent}}
+            <th scope="col">{{#str}}code, local_signedtranscript{{/str}}</th>
+            <th scope="col">{{#str}}issuedon, local_signedtranscript{{/str}}</th>
+            <th scope="col">{{#str}}status, local_signedtranscript{{/str}}</th>
+            {{^showstudent}}<th scope="col"><span class="local-signedtranscript-sr">{{#str}}actions{{/str}}</span></th>{{/showstudent}}
         </tr>
     </thead>
-    <tbody role="rowgroup">
+    <tbody>
         {{#rows}}
-        <tr role="row">
-            {{#showstudent}}<th scope="row" role="rowheader"><a href="{{studenturl}}">{{student}}</a></th>{{/showstudent}}
-            <td role="cell" data-label="{{#str}}code, local_signedtranscript{{/str}}"><a href="{{verifyurl}}" class="local-signedtranscript-code">{{code}}</a></td>
-            <td role="cell" data-label="{{#str}}issuedon, local_signedtranscript{{/str}}">{{issued}}</td>
-            <td role="cell" data-label="{{#str}}status, local_signedtranscript{{/str}}"><span class="local-signedtranscript-state{{^valid}} is-problem{{/valid}}">{{status}}</span></td>
+        <tr>
+            {{#showstudent}}<th scope="row"><a href="{{studenturl}}">{{student}}</a></th>{{/showstudent}}
+            <td data-label="{{#str}}code, local_signedtranscript{{/str}}"><a href="{{verifyurl}}" class="local-signedtranscript-code">{{code}}</a></td>
+            <td data-label="{{#str}}issuedon, local_signedtranscript{{/str}}">{{issued}}</td>
+            <td data-label="{{#str}}status, local_signedtranscript{{/str}}"><span class="local-signedtranscript-state{{^valid}} is-problem{{/valid}}">{{status}}</span></td>
             {{^showstudent}}
-            <td role="cell" class="local-signedtranscript-actions">
+            <td class="local-signedtranscript-actions">
                 <a href="{{downloadurl}}" class="btn btn-sm btn-primary">{{#str}}download, local_signedtranscript{{/str}}<span class="local-signedtranscript-sr"> {{code}}</span></a>
                 <a href="{{verifyurl}}" class="btn btn-sm btn-outline-secondary">{{#str}}checkonline, local_signedtranscript{{/str}}<span class="local-signedtranscript-sr"> {{code}}</span></a>
                 {{#revokeurl}}<a href="{{revokeurl}}" class="btn btn-sm btn-outline-danger">{{#str}}revoke, local_signedtranscript{{/str}}<span class="local-signedtranscript-sr"> {{code}}</span></a>{{/revokeurl}}

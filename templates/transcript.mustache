@@ -49,18 +49,18 @@
             {{#code}}<div><dt>{{#str}}code, local_signedtranscript{{/str}}</dt><dd class="local-signedtranscript-code">{{code}}</dd></div>{{/code}}
         </dl>
         {{#hascourses}}
-        <table role="table" class="table-reboot local-signedtranscript-courses">
-            <thead role="rowgroup"><tr role="row">
-                <th scope="col" role="columnheader">{{#str}}course, local_signedtranscript{{/str}}</th>
-                <th scope="col" role="columnheader">{{#str}}completed, local_signedtranscript{{/str}}</th>
-                {{#showgrades}}<th scope="col" role="columnheader" class="is-num">{{#str}}grade, local_signedtranscript{{/str}}</th>{{/showgrades}}
+        <table class="table-reboot local-signedtranscript-courses">
+            <thead><tr>
+                <th scope="col">{{#str}}course, local_signedtranscript{{/str}}</th>
+                <th scope="col">{{#str}}completed, local_signedtranscript{{/str}}</th>
+                {{#showgrades}}<th scope="col" class="is-num">{{#str}}grade, local_signedtranscript{{/str}}</th>{{/showgrades}}
             </tr></thead>
-            <tbody role="rowgroup">
+            <tbody>
             {{#courses}}
-                <tr role="row">
-                    <td role="cell"><span class="local-signedtranscript-short">{{shortname}}</span> {{fullname}}</td>
-                    <td role="cell" data-label="{{#str}}completed, local_signedtranscript{{/str}}">{{completed}}</td>
-                    {{#showgrades}}<td role="cell" data-label="{{#str}}grade, local_signedtranscript{{/str}}" class="is-num">{{grade}}</td>{{/showgrades}}
+                <tr>
+                    <td><span class="local-signedtranscript-short">{{shortname}}</span> {{fullname}}</td>
+                    <td data-label="{{#str}}completed, local_signedtranscript{{/str}}">{{completed}}</td>
+                    {{#showgrades}}<td data-label="{{#str}}grade, local_signedtranscript{{/str}}" class="is-num">{{grade}}</td>{{/showgrades}}
                 </tr>
             {{/courses}}
             </tbody>
